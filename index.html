@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Frontend Slides</title>
+  <meta name="description" content="Frontend Slides — a Claude Code skill for creating animation-rich HTML presentations" />
+  <style>
+    :root{--bg:#0b1020;--card:#101a33;--text:#e7eefc;--muted:#9fb0d0;--link:#7aa2ff;--border:#223055;}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; background:linear-gradient(180deg,#070a14, var(--bg)); color:var(--text)}
+    header{padding:36px 20px;border-bottom:1px solid var(--border);background:rgba(16,26,51,.35);backdrop-filter: blur(10px); position:sticky; top:0}
+    .wrap{max-width:1000px;margin:0 auto}
+    h1{margin:0 0 6px;font-size:28px}
+    .sub{color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px;padding:24px 20px 60px}
+    .card{background:rgba(16,26,51,.6);border:1px solid var(--border); border-radius:14px; padding:18px}
+    a{color:var(--link);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--border); background:rgba(255,255,255,.03)}
+    .btn code{color:var(--muted)}
+    #content{line-height:1.6}
+    #content h1,#content h2,#content h3{margin-top:1.2em}
+    #content pre{overflow:auto; padding:12px; border-radius:12px; border:1px solid var(--border); background:#070a14}
+    #content code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+    footer{color:var(--muted);padding:18px 20px 60px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Frontend Slides</h1>
+      <p class="sub">A Claude Code skill for creating animation-rich HTML presentations — hosted on GitHub Pages.</p>
+      <div class="btns">
+        <a class="btn" href="./SKILL.md">Download <code>SKILL.md</code></a>
+        <a class="btn" href="./STYLE_PRESETS.md">Download <code>STYLE_PRESETS.md</code></a>
+        <a class="btn" href="./LICENSE">View <code>LICENSE</code></a>
+        <a class="btn" href="https://github.com/Miyang5760/frontend-slides">Fork Repo</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin:0 0 10px">README</h2>
+        <div id="content">Loading README…</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p>Tip: Use the buttons above to download the skill files directly.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+    marked.setOptions({ gfm: true, breaks: false });
+    fetch('./README.md')
+      .then(r => r.text())
+      .then(md => { document.getElementById('content').innerHTML = marked.parse(md); })
+      .catch(err => { document.getElementById('content').textContent = 'Failed to load README: ' + err; });
+  </script>
+</body>
+</html>
